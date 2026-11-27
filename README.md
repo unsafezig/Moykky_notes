@@ -1,67 +1,123 @@
-<!--
-  - SPDX-FileCopyrightText: 2019-2024 Nextcloud GmbH and Nextcloud contributors
-  - SPDX-License-Identifier: AGPL-3.0-or-later
--->
-# Notes
-[![REUSE status](https://api.reuse.software/badge/github.com/nextcloud/notes)](https://api.reuse.software/info/github.com/nextcloud/notes)
+# Möykky Notes
 
-<!-- The following paragraph should be kept synchronized with the description in appinfo/info.xml -->
-The Notes app is a distraction free notes taking app for [Nextcloud](https://www.nextcloud.com/). It provides categories for better organization and supports formatting using [Markdown](https://en.wikipedia.org/wiki/Markdown) syntax. Notes are saved as files in your Nextcloud, so you can view and edit them with every Nextcloud client. Furthermore, a separate [REST API](https://github.com/nextcloud/notes/blob/master/docs/api/README.md) allows for an easy integration into apps ([Android](https://github.com/nextcloud/notes-android), [iOS](https://github.com/nextcloud/notes-ios), as well as [3rd-party apps](https://github.com/nextcloud/notes/wiki#3rd-party-clients) which allow convenient access to your Nextcloud notes). Further features include marking notes as favorites.
+Your thoughts. Your notes. Your infrastructure.
 
-![Screenshot of Nextcloud Notes](https://raw.githubusercontent.com/nextcloud/screenshots/master/apps/Notes/notes.png)
+Möykky Notes is the note-taking application of the Möykky ecosystem.
 
+This repository is a fork of Nextcloud Notes, adapted to become the unified notes experience for Möykky.
 
-## :rocket: Installation
-In your Nextcloud, simply navigate to »Apps«, choose the category »Office«, find the Notes app and enable it. Then open the Notes app from the app menu.
+Möykky Notes stores and synchronises notes through the customer's own Möykky infrastructure.
 
-Nextcloud will notify you about possible updates. Please have a look at [CHANGELOG.md](CHANGELOG.md) for details about changes.
+## Project vision
 
+Möykky is an Always-On Computer that combines personal computing with continuously running digital services.
 
-## :exclamation: Bugs
-Before reporting bugs:
+Möykky Notes provides a simple and reliable place to capture ideas, write notes, organise information and keep important thoughts accessible across devices.
 
-* get the newest version of the Notes app
-* please consider also installing the [latest development version](https://github.com/nextcloud/notes/archive/main.zip)
-* [check if they have already been reported](https://github.com/nextcloud/notes/issues)
+Notes remain under the customer's control and are synchronised through their own infrastructure.
 
+One computer. One place for your thoughts. Your own infrastructure.
 
-## :busts_in_silhouette: Maintainers
-- [Kristof Hamann](https://github.com/korelstar)
-- [Hendrik Leppelsack](https://github.com/Henni) (formerly)
-- [Lukas Reschke](https://github.com/LukasReschke) (formerly)
+## Purpose
 
+Möykky Notes is designed to provide a lightweight, distraction-free note-taking experience across the Möykky ecosystem.
 
-## :warning: Developer Info
+The application prioritises speed, simplicity, readability and reliable synchronisation.
 
-[![Test](https://github.com/nextcloud/notes/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/nextcloud/notes/actions/workflows/test.yml?query=branch%3Amain+event%3Apush)
-[![Node tests](https://github.com/nextcloud/notes/actions/workflows/node-test.yml/badge.svg?branch=main&event=push)](https://github.com/nextcloud/notes/actions/workflows/node-test.yml?query=branch%3Amain+event%3Apush)
+It should work naturally for quick personal notes as well as longer written content.
 
-### Building the app
+## Core principles
 
-1. Clone this into your `apps` folder of your Nextcloud
-2. In a terminal, run the command `make dev-setup` to install the dependencies
-3. Then to build the Javascript run `make build-js` or `make watch-js` to
-   rebuild it when you make changes
-4. Enable the app through the app management of your Nextcloud
+- Self-hosted first – notes are stored on customer-controlled infrastructure.
+- Privacy – personal information remains under customer control.
+- Simplicity – a focused writing and note-taking experience.
+- Synchronisation – access notes across supported devices.
+- One Möykky identity – consistent experience throughout the ecosystem.
+- Open standards – use interoperable formats wherever practical.
+- Upstream awareness – preserve useful Nextcloud improvements and security fixes.
 
+## Planned capabilities
 
-### REST API for third-party apps
+- Create, edit and delete notes.
+- Markdown support.
+- Note organisation and search.
+- Tags and categories.
+- Automatic saving.
+- Synchronisation across devices.
+- Offline access and synchronisation when connectivity returns.
+- Import and export.
+- Lightweight and responsive interface.
+- Integration with Möykky Files.
 
-The notes app provides a JSON-API for third-party apps. Please have a look at our **[API documentation](docs/api/README.md)**.
+## Planned integration
 
+Möykky Notes is intended to integrate with:
 
-### Admin configuration
+- Möykky Files – note storage, attachments and exports.
+- Möykky Contacts – contact-related notes where appropriate.
+- Möykky Calendar – notes associated with events and appointments.
+- Möykky Mail – saving useful information from email.
+- Väinö OS – system identity and application integration.
+- Möykky Mobile – mobile note-taking experience.
 
-It is possible to specify different defaults for the notes settings of new users using `occ` commands like these:
+## Development priorities
 
-```
-occ config:app:set notes noteMode --value="preview"
-occ config:app:set notes fileSuffix --value=".md"
-occ config:app:set notes defaultFolder --value="Shared notes"
-```
+1. Establish Möykky branding and application identity.
+2. Review upstream architecture, licensing and dependencies.
+3. Integrate with Möykky's self-hosted infrastructure.
+4. Validate synchronisation and offline behaviour.
+5. Improve the writing and editing experience.
+6. Integrate with other Möykky applications.
+7. Develop a consistent desktop and mobile experience.
 
-| Setting | Property name | Default | Other available option(s) |
-|---------|---------------|---------|---------------------------|
-| Display mode for notes | noteMode | rich (if the Text app is enabled), otherwise edit | edit, preview |
-| File extension for new notes | fileSuffix | .md | .txt |
-| Folder to store your notes | defaultFolder | Notes | _Custom_ |
+## Relationship with upstream
+
+This project is based on Nextcloud Notes.
+
+Original repository:
+
+https://github.com/nextcloud/notes
+
+Möykky aims to preserve useful upstream functionality, security improvements and compatibility while developing its own product identity.
+
+Where possible, Möykky-specific functionality will remain separate from the upstream application core.
+
+## Development status
+
+Early development / fork established.
+
+The project is currently being evaluated and adapted for the Möykky ecosystem.
+
+Features and integrations described in this README represent development goals and are not necessarily implemented yet.
+
+## Licensing
+
+This project is derived from Nextcloud Notes.
+
+The applicable upstream license, copyright notices, third-party dependencies and licensing obligations must be preserved and reviewed before redistribution.
+
+See the repository's license files and the original Nextcloud Notes project for details.
+
+## About Möykky
+
+Möykky is an Always-On Computer designed to give individuals and organisations ownership of their digital infrastructure.
+
+Väinö OS provides the operating system and service management.
+
+Möykky Mail Server provides self-hosted email infrastructure.
+
+Möykky Mail provides the email experience.
+
+Möykky Calendar provides the calendar experience.
+
+Möykky Contacts provides the unified address book.
+
+Möykky Files provides personal and professional file storage.
+
+Möykky Notes provides private, synchronised note-taking.
+
+The goal is to make owning your own digital infrastructure simple.
+
+---
+
+Part of the Möykky ecosystem.
